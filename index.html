@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Discover Moroccan heritage and find a historical monument that matches your interests.">
+    <meta name="theme-color" content="#244A3D">
+    <title>MORATH | Discover Morocco's Heritage</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+    <link rel="preload" as="image" href="assets/images/hero-ait-ben-haddou.webp" media="(width > 720px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/images/hero-ait-ben-haddou-small.webp" media="(max-width: 720px)" fetchpriority="high">
+    <link rel="stylesheet" href="assets/css/cec.css">
+    <script src="assets/js/monument-data.js" defer></script>
+    <script src="assets/js/cec.js" defer></script>
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- SITE NAVIGATION -->
+
+    <header class="site-header">
+        <nav class="page-width navigation" aria-label="Main navigation">
+            <a class="wordmark" href="index.html"><img src="assets/images/logo.svg" width="32" height="32" alt="">MORATH</a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>Menu <span aria-hidden="true">☰</span></button>
+            <ul id="nav-links">
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="#heritage">Heritage</a></li>
+                <li><a href="#about">About</a></li>
+                <li class="mobile-explore"><a href="monuments.html">Explore monuments</a></li>
+            </ul>
+            <a class="nav-explore" href="monuments.html">Explore monuments <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <!-- HOMEPAGE HERO -->
+
+        <section class="hero" id="home" aria-labelledby="hero-title">
+            <div class="page-width hero-inner">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span aria-hidden="true"></span> Explore Morocco’s historic places</p>
+                    <h1 id="hero-title">Discover Morocco’s <em>Heritage</em></h1>
+                    <p class="slogan">Where Every Stone Tells a Story.</p>
+                    <a class="button button-gold hero-button" href="#recommendations">Find your monument <span aria-hidden="true">↓</span></a>
+                </div>
+                <p class="hero-caption">Aït Ben Haddou <span aria-hidden="true">/</span> <a href="https://commons.wikimedia.org/wiki/File:A%C3%AFt_Benhaddou_view_from_above.jpg" target="_blank" rel="noopener noreferrer">Elena Tatiana Chis</a></p>
+            </div>
+        </section>
+
+        <!-- QUESTIONNAIRE -->
+
+        <section class="section recommendation" id="recommendations" aria-labelledby="quiz-title">
+            <div class="page-width">
+                <div class="center-heading">
+                    <h2 id="quiz-title">Find your monument</h2>
+                    <p>Answer three questions to find a place to visit.</p>
+                </div>
+                <noscript><p class="quiz-fallback">Enable JavaScript to get a recommendation, or <a href="monuments.html">explore the collection</a>.</p></noscript>
+                <form id="recommendation-form" class="quiz-panel" hidden>
+                    <div class="quiz-progress">
+                        <p class="eyebrow" id="question-count" aria-live="polite">Question 01 / 03</p>
+                        <div class="progress-bars" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                    <!-- Radio buttons with the same name belong to one question. -->
+                    <fieldset class="quiz-question">
+                        <legend tabindex="-1">What interests you most about Moroccan heritage?</legend>
+                        <label class="answer">
+                            <input type="radio" name="question-1" value="A">
+                            <span class="answer-content">
+                                <span class="answer-letter" aria-hidden="true">A</span>
+                                <span>Stories from the past</span>
+                                <span class="answer-indicator" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label class="answer">
+                            <input type="radio" name="question-1" value="B">
+                            <span class="answer-content">
+                                <span class="answer-letter" aria-hidden="true">B</span>
+                                <span>Islamic art and architecture</span>
+                                <span class="answer-indicator" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label class="answer">
+                            <input type="radio" name="question-1" value="C">
+                            <span class="answer-content">
+                                <span class="answer-letter" aria-hidden="true">C</span>
+                                <span>Traditional Moroccan culture</span>
+                                <span class="answer-indicator" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                    </fieldset>
+                    <fieldset class="quiz-question" hidden>
+                        <legend tabindex="-1">What kind of place would you like to visit?</legend>
+                        <label class="answer">
+                            <input type="radio" name="question-2" value="A">
+                            <span class="answer-content">
+                                <span class="answer-letter" aria-hidden="true">A</span>
+                                <span>Historic ruins</span>
+                                <span class="answer-indicator" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label class="answer">
+                            <input type="radio" name="question-2" value="B">
+                            <span class="answer-content">
+                                <span class="answer-letter" aria-hidden="true">B</span>
+                                <span>Palaces and religious buildings</span>
+                                <span class="answer-indicator" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label class="answer">
+                            <input type="radio" name="question-2" value="C">
+                            <span class="answer-content">
+                                <span class="answer-letter" aria-hidden="true">C</span>
+                                <span>Historic villages</span>
+                                <span class="answer-indicator" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                    </fieldset>
+                    <fieldset class="quiz-question" hidden>
+                        <legend tabindex="-1">What is your budget for the visit?</legend>
+                        <label class="answer">
+                            <input type="radio" name="question-3" value="A">
+                            <span class="answer-content">
+                                <span class="answer-letter" aria-hidden="true">A</span>
+                                <span>Less than 100 MAD</span>
+                                <span class="answer-indicator" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label class="answer">
+                            <input type="radio" name="question-3" value="B">
+                            <span class="answer-content">
+                                <span class="answer-letter" aria-hidden="true">B</span>
+                                <span>Between 100 and 250 MAD</span>
+                                <span class="answer-indicator" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label class="answer">
+                            <input type="radio" name="question-3" value="C">
+                            <span class="answer-content">
+                                <span class="answer-letter" aria-hidden="true">C</span>
+                                <span>No budget limit</span>
+                                <span class="answer-indicator" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                    </fieldset>
+                    <p class="quiz-message" id="quiz-message" role="alert"></p>
+                    <div class="quiz-actions">
+                        <button type="button" class="button button-outline" id="quiz-previous"><span aria-hidden="true">←</span> Previous</button>
+                        <button type="submit" class="button button-green" id="quiz-next">Continue</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- HERITAGE STORIES -->
+
+        <section class="section page-width" id="heritage" aria-labelledby="heritage-title">
+            <div class="center-heading">
+                <h2 id="heritage-title">Moroccan Heritage</h2>
+                <p class="heritage-slogan">The Legacy of Morocco</p>
+            </div>
+            <article class="photo-text-row heritage-row">
+                <figure class="feature-image">
+                    <div class="photo-frame"><img src="assets/images/zellige.webp" alt="Multicolored geometric zellige below a band of carved calligraphy" loading="lazy" decoding="async"></div>
+                    <figcaption><a href="https://commons.wikimedia.org/wiki/File:Medina_of_Marrakesh_Medersa_Ben_Youssef_mosaique_detail.jpg" target="_blank" rel="noopener noreferrer">Elena Tatiana Chis</a></figcaption>
+                </figure>
+                <div class="photo-text-content">
+                    <h3>The art of zellige</h3>
+                    <p>Craftspeople cut handmade glazed clay tiles into small shapes and fit them together to make repeating patterns. Each piece needs to fit closely with the next. You can see these tiles, called zellige, on the courtyard walls of Ben Youssef Madrasa.</p>
+                </div>
+            </article>
+            <article class="photo-text-row heritage-row">
+                <figure class="feature-image">
+                    <div class="photo-frame"><img src="assets/images/ben-youssef.webp" alt="Arched galleries and intricate carved surfaces around the courtyard at Ben Youssef Madrasa" loading="lazy" decoding="async"></div>
+                    <figcaption><a href="https://commons.wikimedia.org/wiki/File:Ben_Youssef_Madrasa_DSCF6013.jpg" target="_blank" rel="noopener noreferrer">R Prazeres</a></figcaption>
+                </figure>
+                <div class="photo-text-content">
+                    <h3>Architecture through centuries</h3>
+                    <p>Arches frame passages and courtyards. Inside, carved plaster and cedar wood add detail to the walls and ceilings. Farther south, builders used earth for the walls and towers of villages such as Aït Ben Haddou. These places show how builders worked with the materials around them.</p>
+                </div>
+            </article>
+            <article class="photo-text-row heritage-row">
+                <figure class="feature-image">
+                    <div class="photo-frame"><img src="assets/images/amazigh-weaving.webp" alt="An Amazigh artisan working threads on a traditional loom" loading="lazy" decoding="async"></div>
+                    <figcaption><a href="https://commons.wikimedia.org/wiki/File:Azetta_2-_Hassan_OUBRAHIME.jpg" target="_blank" rel="noopener noreferrer">Hassan Oubrahime</a></figcaption>
+                </figure>
+                <div class="photo-text-content">
+                    <h3>Living traditions</h3>
+                    <p>Amazigh weavers teach the skills and patterns used to make wool rugs. In places such as Safi, potters pass on the methods they use to make painted ceramics. At Marrakech’s Jemaa el-Fna, storytellers keep tales alive by telling them in front of an audience.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- ABOUT AND FOOTER LINKS -->
+
+    <footer class="site-footer" id="about">
+        <div class="page-width footer-layout">
+            <div>
+                <a class="wordmark" href="index.html"><img src="assets/images/logo.svg" width="32" height="32" alt="">MORATH</a>
+                <p>MORATH combines Morocco and <i>turath</i> (<span lang="ar" dir="rtl">تراث</span>), the Arabic word for heritage. We explore Morocco’s history through its buildings, traditions and historic sites.</p>
+            </div>
+            <nav aria-label="Footer navigation">
+                <h2>Explore</h2>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="monuments.html">Monuments</a></li>
+                    <li><a href="#heritage">Heritage</a></li>
+                    <li><a href="#recommendations">Find your monument</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="page-width footer-bottom">
+            <span>Where Every Stone Tells a Story.</span>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+    </footer>
+</body>
+</html>

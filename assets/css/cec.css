@@ -1,0 +1,699 @@
+/* LOCAL FONTS */
+
+@font-face {
+    font-family: Poppins;
+    src: url("../fonts/poppins-regular.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Poppins;
+    src: url("../fonts/poppins-semibold.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Instrument Serif";
+    src: url("../fonts/instrument-serif.woff2") format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Instrument Serif";
+    src: url("../fonts/instrument-serif-italic.woff2") format("woff2");
+    font-style: italic;
+    font-display: swap;
+}
+
+/* COLORS AND PAGE DEFAULTS */
+
+:root {
+    --navigation-height: 76px;
+    --green: #244a3d;
+    --deep-green: #182f27;
+    --parchment: #f2e8d5;
+    --paper: #faf5e9;
+    --gold: #b38b46;
+    --light-gold: #e4bf80;
+    --brown: #2c2118;
+    --muted: #5f5144;
+    --terracotta: #a45138;
+    --line: #cdbda3;
+    --display: "Instrument Serif", Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--navigation-height) + 1px);
+}
+
+body {
+    margin: 0;
+    background: var(--parchment);
+    color: var(--brown);
+    font: 400 .9375rem/1.7 Poppins, Arial, sans-serif;
+}
+
+h1, h2, h3, p, ul, figure { margin: 0; }
+h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    line-height: .98;
+}
+h2 {
+    color: var(--deep-green);
+    font-size: clamp(3rem, 6vw, 5.2rem);
+}
+h3 {
+    color: var(--deep-green);
+    font-size: clamp(2rem, 3vw, 2.85rem);
+}
+a { color: inherit; }
+button {
+    font: inherit;
+    cursor: pointer;
+}
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* KEYBOARD FOCUS AND SKIP LINK */
+
+:focus-visible {
+    outline: 3px solid var(--terracotta);
+    outline-offset: 5px;
+}
+.site-header :focus-visible, .hero :focus-visible, .site-footer :focus-visible { outline-color: var(--light-gold); }
+
+.skip-link:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.skip-link:focus {
+    position: fixed;
+    top: .8rem;
+    left: .8rem;
+    z-index: 5;
+    padding: .5rem 1rem;
+    background: var(--paper);
+}
+
+/* SHARED PAGE WIDTHS */
+
+.page-width {
+    width: calc(100% - 6rem);
+    max-width: 76rem;
+    margin-inline: auto;
+}
+.section { padding-block: clamp(4rem, 7.6vw, 7rem); }
+section[id], footer[id] { scroll-margin-top: 1.25rem; }
+
+/* STICKY NAVIGATION */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-bottom: 1px solid #b38b4680;
+    background: var(--deep-green);
+    color: var(--parchment);
+}
+
+.navigation {
+    min-height: var(--navigation-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+.wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    width: fit-content;
+    color: inherit;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-decoration: none;
+}
+
+.wordmark img {
+    flex: 0 0 2.25rem;
+    width: 2.25rem;
+    height: 2.25rem;
+}
+.navigation ul {
+    display: flex;
+    gap: clamp(1rem, 3.1vw, 2.65rem);
+    list-style: none;
+    padding: 0;
+}
+.navigation li a, .nav-explore {
+    font-size: .84rem;
+    text-decoration: none;
+    transition: color .2s;
+}
+.navigation li a:hover, .site-footer a:hover { color: var(--light-gold); }
+.nav-explore {
+    padding: .6rem .85rem;
+    border: 1px solid #b38b4680;
+    color: var(--light-gold);
+    white-space: nowrap;
+}
+.nav-explore:hover { border-color: var(--light-gold); }
+.nav-explore span { margin-inline-start: .5rem; }
+.mobile-explore { display: none; }
+
+.menu-toggle {
+    border: 1px solid #b38b4680;
+    background: transparent;
+    color: var(--parchment);
+    padding: .55rem .7rem;
+}
+.menu-toggle span { margin-inline-start: .35rem; }
+
+/* HOMEPAGE HERO */
+
+.hero {
+    --hero-photo: url("../images/hero-ait-ben-haddou.webp");
+    color: var(--paper);
+    background: linear-gradient(90deg, #16150ff0 0%, #181810b5 38%, #1c1b1350 72%, #1b1b1130 100%), var(--hero-photo) center 43% / cover no-repeat, #282819;
+}
+
+.hero-inner {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: clamp(540px, 73svh, 790px);
+    padding-block: 5rem 6rem;
+}
+.hero-copy { max-width: 50rem; }
+.eyebrow {
+    color: var(--terracotta);
+    font-weight: 600;
+    font-size: .72rem;
+    line-height: 1.5;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.hero .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.4rem;
+    color: #f0ce94;
+}
+.hero .eyebrow span {
+    flex: 0 0 2rem;
+    height: 1px;
+    background: currentColor;
+}
+.hero h1 {
+    font-size: clamp(4.2rem, 8.2vw, 8.1rem);
+    letter-spacing: -.025em;
+}
+.hero h1 em {
+    display: block;
+    color: var(--light-gold);
+}
+.slogan {
+    margin: 1.5rem 0 1.8rem;
+    font-size: clamp(.92rem, 2vw, 1.12rem);
+}
+.hero-caption {
+    position: absolute;
+    right: 0;
+    bottom: 1.5rem;
+    color: var(--paper);
+    background: #1b1813df;
+    padding: .35rem .65rem;
+    font-size: .72rem;
+}
+.hero-caption span {
+    margin-inline: .35rem;
+    color: var(--light-gold);
+}
+
+/* SHARED BUTTONS */
+
+.button {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.3rem;
+    padding: .77rem 1rem;
+    min-height: 48px;
+    border: 1px solid transparent;
+    font-weight: 600;
+    font-size: .83rem;
+    text-decoration: none;
+    transition: background-color .2s, border-color .2s;
+}
+.button-gold {
+    color: var(--brown);
+    background: var(--light-gold);
+}
+.button-gold:hover {
+    background: #f1d7a6;
+    border-color: #f1d7a6;
+}
+.button span {
+    font-size: 1.08rem;
+    line-height: 1;
+}
+
+.hero-button {
+    min-height: 54px;
+    padding: .88rem 1.23rem;
+    gap: 1.7rem;
+    font-size: .93rem;
+}
+
+/* QUESTIONNAIRE */
+
+.center-heading {
+    text-align: center;
+    margin-bottom: clamp(1.8rem, 3.5vw, 3rem);
+}
+.center-heading p { margin-top: .72rem; }
+.recommendation {
+    background: var(--green);
+    color: var(--paper);
+}
+.recommendation h2 { color: var(--paper); }
+.quiz-fallback { text-align: center; }
+
+.quiz-panel {
+    width: 100%;
+    max-width: 39rem;
+    margin-inline: auto;
+    padding: clamp(1.2rem, 3.4vw, 2.4rem);
+    background: var(--parchment);
+    color: var(--brown);
+}
+
+.quiz-progress {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    margin-bottom: 1.22rem;
+}
+.quiz-progress .eyebrow { color: var(--green); }
+.progress-bars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .45rem;
+}
+.progress-bars span {
+    height: 2px;
+    background: #b38b4659;
+}
+.progress-bars .is-complete, .progress-bars .is-current { background: var(--gold); }
+.progress-bars .is-current { height: 3px; }
+
+.quiz-question {
+    min-width: 0;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    animation: quiz-fade .22s ease-out;
+}
+.quiz-question legend {
+    color: var(--deep-green);
+    margin-bottom: 1.05rem;
+    padding: 0;
+    font: 400 clamp(1.9rem, 3.4vw, 2.6rem)/1.04 var(--display);
+}
+.quiz-question legend:focus { outline: none; }
+@keyframes quiz-fade {
+    from { opacity: .55; }
+    to { opacity: 1; }
+}
+
+/* The visible answer label follows the native radio button. */
+
+.answer {
+    display: block;
+    position: relative;
+    cursor: pointer;
+}
+.answer + .answer { margin-top: .5rem; }
+.answer input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+.answer-content {
+    display: grid;
+    grid-template-columns: 1.35rem 1fr 1rem;
+    align-items: center;
+    gap: .75rem;
+    min-height: 48px;
+    padding: .55rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper);
+    font-size: .86rem;
+}
+.answer-letter {
+    color: var(--green);
+    font-weight: 600;
+}
+.answer-indicator {
+    display: grid;
+    place-items: center;
+    width: .86rem;
+    height: .86rem;
+    border: 1px solid #8d7450;
+    border-radius: 50%;
+    justify-self: end;
+}
+.answer:hover .answer-content { border-color: var(--green); }
+.answer input:checked + .answer-content {
+    background: var(--green);
+    color: var(--paper);
+    border-color: var(--green);
+}
+.answer input:checked + .answer-content .answer-letter { color: var(--light-gold); }
+.answer input:checked + .answer-content .answer-indicator { border-color: var(--light-gold); }
+.answer input:checked + .answer-content .answer-indicator::after {
+    content: "";
+    width: .38rem;
+    height: .38rem;
+    border-radius: 50%;
+    background: var(--light-gold);
+}
+.answer input:focus-visible + .answer-content {
+    outline: 3px solid var(--terracotta);
+    outline-offset: 2px;
+}
+
+.quiz-message {
+    color: #843723;
+    font-size: .84rem;
+}
+.quiz-message:not(:empty) { margin-top: .75rem; }
+.quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .55rem;
+    margin-top: 1.3rem;
+}
+.button-green {
+    background: var(--green);
+    color: var(--paper);
+}
+.button-green:hover:not(:disabled) { background: var(--deep-green); }
+.button-outline {
+    background: transparent;
+    border-color: #9e8254;
+    color: var(--green);
+}
+.button-outline:hover:not(:disabled) {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--paper);
+}
+.quiz-actions button:disabled {
+    opacity: .53;
+    cursor: default;
+}
+
+/* HERITAGE AND MONUMENT PHOTO ROWS */
+
+.heritage-slogan {
+    color: var(--muted);
+    font: italic 400 clamp(1.65rem, 3.2vw, 2.25rem)/1 var(--display);
+}
+
+.photo-text-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(1.8rem, 4vw, 4rem);
+}
+/* On wide screens, put the photo on the right in every second row. */
+@media (width > 720px) {
+    .photo-text-row:nth-of-type(even) .feature-image {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .photo-text-row:nth-of-type(even) .photo-text-content {
+        grid-column: 1;
+        grid-row: 1;
+    }
+}
+.feature-image { min-width: 0; }
+.photo-frame {
+    overflow: hidden;
+    background: #d5c4aa;
+    aspect-ratio: 16 / 10;
+}
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .25s ease-out;
+}
+@media (hover: hover) {
+    .photo-frame:hover img { transform: scale(1.035); }
+}
+.feature-image figcaption {
+    margin-top: .36rem;
+    color: var(--muted);
+    font-size: .69rem;
+}
+.feature-image figcaption a, .monument-location a { text-underline-offset: .18em; }
+.photo-text-content > p { color: var(--muted); }
+.heritage-row {
+    max-width: 65rem;
+    margin-inline: auto;
+}
+.heritage-row + .heritage-row { margin-top: clamp(1.75rem, 4vw, 3rem); }
+.heritage-row .photo-frame { aspect-ratio: 16 / 8.8; }
+.heritage-row h3 { margin-bottom: .65rem; }
+
+/* MONUMENT DETAILS AND RECOMMENDATION */
+
+.collection-page { padding-top: clamp(2.8rem, 5vw, 4.7rem); }
+.collection-page > h1 {
+    color: var(--deep-green);
+    font-size: clamp(3.4rem, 7.1vw, 6.3rem);
+    letter-spacing: -.02em;
+    margin-bottom: 1.25rem;
+}
+.collection-note {
+    margin-bottom: 1rem;
+    color: var(--muted);
+}
+.monument-row {
+    padding-block: clamp(1.45rem, 3.35vw, 2.8rem);
+    border-bottom: 1px solid #b38b4666;
+    scroll-margin-top: 1rem;
+}
+.monument-row:first-of-type { border-top: 1px solid #b38b4666; }
+#bahia-palace .photo-frame img { object-position: center 55%; }
+#hassan-tower .photo-frame img { object-position: center top; }
+#ait-ben-haddou .photo-frame img { object-position: left center; }
+.monument-row h2 {
+    font-size: clamp(2.6rem, 4.6vw, 4.4rem);
+    margin: .35rem 0 .55rem;
+}
+.monument-row h2[tabindex="-1"]:focus { outline: none; }
+.photo-text-content .monument-index { color: var(--terracotta); }
+.monument-index span {
+    color: #755726;
+    margin-inline: .25rem;
+}
+.monument-period, .monument-location, .monument-cost { font-size: .8rem; }
+.monument-period {
+    font-weight: 600;
+    margin-bottom: .55rem;
+}
+.monument-location { margin-top: .62rem; }
+.monument-cost { margin-top: .42rem; }
+.monument-cost strong { color: var(--deep-green); }
+.monument-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .6rem 1.15rem;
+    margin-top: .68rem;
+}
+.monument-links .button {
+    min-height: 40px;
+    padding: .45rem .65rem;
+    gap: .55rem;
+    font-size: .78rem;
+}
+.text-link {
+    color: var(--green);
+    font-size: .8rem;
+    font-weight: 600;
+    text-underline-offset: .2em;
+}
+.text-link:hover { color: var(--terracotta); }
+
+.monument-row.is-recommended {
+    outline: 2px solid var(--gold);
+    outline-offset: .65rem;
+}
+.recommendation-note {
+    margin: .65rem 0 .7rem;
+    padding-left: .68rem;
+    border-left: 2px solid var(--gold);
+}
+.recommendation-label {
+    display: inline-block;
+    padding: .13rem .38rem;
+    background: #e8c988;
+    color: var(--brown);
+    font-size: .69rem;
+    font-weight: 600;
+}
+.recommendation-reason {
+    margin-top: .18rem;
+    color: var(--muted);
+    font-size: .82rem;
+}
+.retake-button { margin-top: .65rem; }
+
+/* FOOTER */
+
+.site-footer {
+    padding-top: 1.7rem;
+    background: #1a241d;
+    color: var(--parchment);
+}
+.footer-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 32rem) auto;
+    justify-content: space-between;
+    align-items: start;
+    gap: 1.2rem 3rem;
+    padding-bottom: 1.3rem;
+}
+.site-footer h2 {
+    color: var(--paper);
+    font: 600 .86rem/1.5 Poppins, sans-serif;
+    margin-bottom: .45rem;
+}
+.site-footer p, .site-footer nav a, .footer-bottom { font-size: .76rem; }
+.site-footer p { margin-top: .35rem; }
+.site-footer nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem 1rem;
+    list-style: none;
+    padding: 0;
+}
+.site-footer nav a { display: inline-block; }
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: .68rem;
+    border-top: 1px solid #efe3cd45;
+}
+:target { scroll-margin-top: 1rem; }
+
+/* TABLETS AND PHONES */
+
+@media (max-width: 920px) {
+    .page-width { width: calc(100% - 3.5rem); }
+    .navigation { gap: 1rem; }
+    .navigation ul { gap: 1.1rem; }
+    .navigation li a, .nav-explore { font-size: .77rem; }
+    .hero-inner { min-height: 590px; }
+}
+
+@media (max-width: 720px) {
+    :root { --navigation-height: 64px; }
+    .page-width { width: calc(100% - 2.5rem); }
+    .section { padding-block: 3rem; }
+    .navigation {
+        flex-wrap: wrap;
+        gap: 0 1rem;
+        padding-block: .65rem;
+    }
+    .navigation ul {
+        flex: 0 0 100%;
+        flex-wrap: wrap;
+        gap: .15rem 1rem;
+        padding-top: .65rem;
+    }
+    .navigation li a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: .88rem;
+    }
+    .nav-explore { display: none; }
+    .mobile-explore { display: list-item; }
+    .wordmark { font-size: 1.1rem; }
+    .hero {
+        --hero-photo: url("../images/hero-ait-ben-haddou-small.webp");
+        background-image: linear-gradient(90deg, #17160ee0, #19191062), var(--hero-photo);
+        background-position: 57% center;
+    }
+    .hero-inner { min-height: 540px; }
+    .photo-text-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .monument-links .button { min-height: 44px; }
+    .site-footer nav a { padding-block: .25rem; }
+}
+
+@media (max-width: 560px) {
+    .hero h1 { font-size: clamp(3.1rem, 12vw, 4.8rem); }
+    .hero-inner {
+        min-height: 480px;
+        padding-block: 4rem 5rem;
+    }
+    .hero .eyebrow {
+        font-size: .64rem;
+        gap: .55rem;
+    }
+    .hero .eyebrow span { flex-basis: 1rem; }
+    .answer-content {
+        gap: .5rem;
+        padding-inline: .65rem;
+    }
+    .footer-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 400px) {
+    .quiz-actions .button {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+    .photo-frame:hover img { transform: none; }
+}

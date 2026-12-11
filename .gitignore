@@ -1,0 +1,19 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local editor and temporary files
+.vscode/
+.idea/
+*.swp
+*.tmp
+*~
+~$*
+
+# Local credentials and Vercel settings
+.env
+.env.*
+!.env.example
+.vercel/
+
